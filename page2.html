@@ -1,0 +1,210 @@
+
+
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>LOOPSTATIONコミュニティ</title>
+
+<style>
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 0;
+    background-color: #ccff66;
+    opacity: 0;
+    animation: fadeIn 0.5s forwards;
+}
+
+@keyframes fadeIn {
+    to {
+        opacity: 1;
+    }
+}
+
+.instruction {
+    width: 80vw;
+    max-width: 1000px;
+    margin-bottom: 15px;
+    font-size: 28px;
+    font-weight: bold;
+    color: #00bfff;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.image-container {
+    position: relative;
+    width: 80vw;
+    max-width: 1000px;
+}
+
+.community-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 12px solid yellow;
+    background-color: yellow;
+    padding: 10px;
+    box-sizing: border-box;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+.arrows {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: visible;
+}
+
+.arrow-line {
+    fill: none;
+    stroke: yellow;
+    stroke-width: 13;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    filter: drop-shadow(2px 3px 3px rgba(0,0,0,0.5));
+}
+
+.arrow-head {
+    fill: yellow;
+    stroke: #b8860b;
+    stroke-width: 2;
+}
+
+.highlight {
+    position: absolute;
+    display: none;
+    pointer-events: none;
+    border: 5px solid #00bfff;
+    border-radius: 15px;
+    box-sizing: border-box;
+    background-color: rgba(0,191,255,0.15);
+    box-shadow: 0 0 15px rgba(0,191,255,0.8);
+}
+
+.back-link {
+    margin-top: 20px;
+    font-size: 18px;
+    color: #00bfff;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}
+</style>
+</head>
+
+<body>
+
+<div class="instruction">
+コミュニティアイコンをクリックすると詳しい説明を見ることが出来ます
+</div>
+
+<div class="image-container">
+
+<img
+    class="community-image"
+    src="ゼミ - コピー.png"
+    alt="LOOPSTATION COMMUNITY"
+    usemap="#community-map"
+>
+
+<svg class="arrows" viewBox="0 0 1024 1536" preserveAspectRatio="none">
+
+    <!-- SWISS BEATBOX -->
+    <path class="arrow-line" d="M 0,115 L 75,195" />
+    <path class="arrow-head" d="M 75,195 L 43,184 L 64,159 Z" />
+
+    <!-- JAPAN LOOPSTATION COMMUNITY -->
+    <path class="arrow-line" d="M 0,785 L 75,865" />
+    <path class="arrow-head" d="M 75,865 L 43,854 L 64,829 Z" />
+
+    <!-- CLIP LOOPSTATION COMMUNITY -->
+    <path class="arrow-line" d="M 640,1200 L 735,1300" />
+    <path class="arrow-head" d="M 735,1300 L 695,1288 L 720,1262 Z" />
+
+</svg>
+
+<div id="highlight" class="highlight"></div>
+
+<map name="community-map">
+
+    <area
+        shape="rect"
+        coords="12,164,329,338"
+        href="page5.html"
+        alt="SWISS BEATBOX"
+        title="SWISS BEATBOX"
+        data-coords="12,164,329,338"
+    >
+
+    <area
+        shape="rect"
+        coords="6,834,460,958"
+        href="page3.html"
+        alt="JAPAN LOOPSTATION COMMUNITY"
+        title="JAPAN LOOPSTATION COMMUNITY"
+        data-coords="6,834,460,958"
+    >
+
+    <area
+        shape="rect"
+        coords="712,1274,1011,1439"
+        href="page4.html"
+        alt="CLIP LOOPSTATION COMMUNITY"
+        title="CLIP LOOPSTATION COMMUNITY"
+        data-coords="712,1274,1011,1439"
+    >
+
+</map>
+
+</div>
+
+<a class="back-link" href="index.html">← 戻る</a>
+
+<script>
+const image = document.querySelector(".community-image");
+const areas = document.querySelectorAll("area");
+const highlight = document.getElementById("highlight");
+
+areas.forEach(area => {
+
+    area.addEventListener("mouseenter", function() {
+
+        const coords = this.dataset.coords.split(",").map(Number);
+
+        const x1 = coords[0];
+        const y1 = coords[1];
+        const x2 = coords[2];
+        const y2 = coords[3];
+
+        const scaleX = image.clientWidth / 1024;
+        const scaleY = image.clientHeight / 1536;
+
+        highlight.style.display = "block";
+        highlight.style.left = (x1 * scaleX) + "px";
+        highlight.style.top = (y1 * scaleY) + "px";
+        highlight.style.width = ((x2 - x1) * scaleX) + "px";
+        highlight.style.height = ((y2 - y1) * scaleY) + "px";
+
+        image.style.cursor = "pointer";
+    });
+
+    area.addEventListener("mouseleave", function() {
+        highlight.style.display = "none";
+    });
+
+});
+</script>
+
+</body>
+</html>
